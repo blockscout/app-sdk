@@ -48,7 +48,11 @@
   },
   "lint-staged": {
     "*.{js,ts,tsx}": "eslint --fix",
-    "!(CLAUDE.md)": [
+    "!(CLAUDE.md|AGENTS.md)": [
+      "prettier --write --ignore-unknown",
+      "cspell --no-must-find-files --no-progress"
+    ],
+    ".agents/AGENTS.md": [
       "prettier --write --ignore-unknown",
       "cspell --no-must-find-files --no-progress"
     ]
